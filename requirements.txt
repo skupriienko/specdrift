@@ -1,0 +1,1 @@
+# Core CLI and drift engine have zero mandatory external dependencies.

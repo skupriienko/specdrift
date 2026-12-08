@@ -1,0 +1,15 @@
+[package]
+name = "specdrift-rs"
+version = "1.0.1"
+edition = "2021"
+authors = ["Serhii Kupriienko <61395455+skupriienko@users.noreply.github.com>"]
+license = "Apache-2.0"
+description = "Zero-dependency Rust route canonicalizer, SplitMix64 spec fingerprinter, and set-diff drift scorer"
+
+[lib]
+name = "specdrift_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "specdrift-rs"
+path = "src/main.rs"

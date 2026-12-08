@@ -1,0 +1,100 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "specdrift"
+version = "1.0.1"
+description = "Stop shipping broken OpenAPI, llms.txt, and MCP tool schemas when routes change: deterministic AST drift detector with 3-strike exit-0 verified patch compiler"
+readme = "README.md"
+authors = [
+  { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+license = "Apache-2.0"
+requires-python = ">=3.10"
+keywords = [
+  "openapi",
+  "llms-txt",
+  "mcp",
+  "spec-drift",
+  "ast-analyzer",
+  "sarif",
+  "api-governance",
+  "ci-cd"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Rust",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: Code Generators",
+  "Typing :: Typed"
+]
+dependencies = []
+
+[project.optional-dependencies]
+api = [
+  "fastapi>=0.110.0",
+  "pydantic>=2.6.0",
+  "httpx>=0.27.0"
+]
+dev = [
+  "fastapi>=0.110.0",
+  "pydantic>=2.6.0",
+  "httpx>=0.27.0",
+  "pytest>=8.0.0",
+  "pytest-cov>=5.0.0",
+  "ruff>=0.4.0",
+  "mypy>=1.10.0",
+  "build>=1.2.0"
+]
+
+[project.scripts]
+specdrift = "specdrift.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/specdrift"
+Repository = "https://github.com/skupriienko/specdrift.git"
+Issues = "https://github.com/skupriienko/specdrift/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+specdrift = ["py.typed"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-v --strict-markers"
+testpaths = ["tests"]
+filterwarnings = [
+  "ignore:The anyio.abc.BlockingPortal alias is deprecated:DeprecationWarning"
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "S"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/specdrift/"]
+tests_dir = ["tests/"]
