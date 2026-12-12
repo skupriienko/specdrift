@@ -140,7 +140,7 @@ class _ControlPlaneService:
         return {
             "status": "ok",
             "service": "specdrift",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "licensing_mode": "commercial_enforced" if self.enforced else "community_seed_under_200",
             "worm_chain_valid": self.vault.verify_worm_chain(),
         }
@@ -265,7 +265,7 @@ def create_app(
     )
     application = FastAPI(
         title="SpecDrift Sentinel API & MCP Control Plane",
-        version="1.0.1",
+        version="1.0.2",
         description="Deterministic AST-to-OpenAPI, llms.txt, and MCP drift detector with 3-strike patch compiler.",
     )
 
