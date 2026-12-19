@@ -125,9 +125,7 @@ class _ControlPlaneService:
     def verify_pro_license(self, license_token: str | None) -> None:
         if not self.enforced:
             return
-        if not license_token or not self.vault.verify_license_token(
-            license_token, signing_secret=self.signing_secret
-        ):
+        if not license_token or not self.vault.verify_license_token(license_token, signing_secret=self.signing_secret):
             raise HTTPException(
                 status_code=402,
                 detail=(
@@ -245,12 +243,8 @@ def create_app(
 ) -> FastAPI:
     """Create the FastAPI Control Plane application instance."""
     resolved_db = db_path or (Path(tempfile.gettempdir()) / "specdrift.db")
-    resolved_webhook_secret = (
-        webhook_secret or os.environ.get("SPECDRIFT_WEBHOOK_SECRET") or secrets.token_hex(16)
-    )
-    resolved_signing_secret = (
-        signing_secret or os.environ.get("SPECDRIFT_SIGNING_SECRET") or secrets.token_hex(16)
-    )
+    resolved_webhook_secret = webhook_secret or os.environ.get("SPECDRIFT_WEBHOOK_SECRET") or secrets.token_hex(16)
+    resolved_signing_secret = signing_secret or os.environ.get("SPECDRIFT_SIGNING_SECRET") or secrets.token_hex(16)
     enforced = (
         require_license_for_pro
         if require_license_for_pro is not None

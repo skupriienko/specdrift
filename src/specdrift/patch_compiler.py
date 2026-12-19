@@ -46,12 +46,8 @@ def _build_openapi_json(
     paths: dict[str, dict[str, Any]] = {}
     for route in sorted(routes, key=lambda r: (r.path, r.method)):
         params = [
-            {"name": p, "in": "path", "required": True, "schema": {"type": "string"}}
-            for p in route.path_params
-        ] + [
-            {"name": q, "in": "query", "required": False, "schema": {"type": "string"}}
-            for q in route.query_params
-        ]
+            {"name": p, "in": "path", "required": True, "schema": {"type": "string"}} for p in route.path_params
+        ] + [{"name": q, "in": "query", "required": False, "schema": {"type": "string"}} for q in route.query_params]
         op: dict[str, Any] = {
             "operationId": route.handler_name or f"{route.method.lower()}_{route.normalized_path.strip('/')}",
             "responses": {"200": {"description": "Successful response"}},

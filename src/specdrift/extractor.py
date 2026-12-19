@@ -260,9 +260,7 @@ class SpecAndCodeExtractor:
                 )
         return routes
 
-    def extract_openapi(
-        self, openapi_doc: str | dict[str, Any]
-    ) -> tuple[list[RouteSignature], list[DriftFinding]]:
+    def extract_openapi(self, openapi_doc: str | dict[str, Any]) -> tuple[list[RouteSignature], list[DriftFinding]]:
         """Parse OpenAPI 3.x JSON string or dict into normalized RouteSignatures."""
         parsed, findings = self._load_json_doc(openapi_doc, label="openapi.json")
         if parsed is None:
@@ -284,9 +282,7 @@ class SpecAndCodeExtractor:
                 continue
             params = spec.get("parameters", [])
             q_params = tuple(
-                str(p["name"])
-                for p in params
-                if isinstance(p, dict) and p.get("in") == "query" and "name" in p
+                str(p["name"]) for p in params if isinstance(p, dict) and p.get("in") == "query" and "name" in p
             )
             found.append(
                 RouteSignature(
@@ -319,9 +315,7 @@ class SpecAndCodeExtractor:
                 )
         return routes
 
-    def extract_mcp_tools(
-        self, mcp_doc: str | dict[str, Any]
-    ) -> tuple[list[McpToolSignature], list[DriftFinding]]:
+    def extract_mcp_tools(self, mcp_doc: str | dict[str, Any]) -> tuple[list[McpToolSignature], list[DriftFinding]]:
         """Parse MCP tools/list JSON into normalized McpToolSignatures."""
         parsed, findings = self._load_json_doc(mcp_doc, label="mcp_tools.json")
         if parsed is None:
@@ -348,9 +342,7 @@ class SpecAndCodeExtractor:
         return tools, findings
 
     @staticmethod
-    def _load_json_doc(
-        doc: str | dict[str, Any], label: str
-    ) -> tuple[dict[str, Any] | None, list[DriftFinding]]:
+    def _load_json_doc(doc: str | dict[str, Any], label: str) -> tuple[dict[str, Any] | None, list[DriftFinding]]:
         if isinstance(doc, dict):
             return doc, []
         findings = scan_hidden_unicode(doc, label=label)

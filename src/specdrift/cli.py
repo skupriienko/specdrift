@@ -13,14 +13,14 @@ from specdrift.models import PatchVerdict
 from specdrift.patch_compiler import VerifiedPatchCompiler
 from specdrift.storage import verify_offline_license_token
 
-_BENCHMARK_SAMPLE = '''
+_BENCHMARK_SAMPLE = """
 from fastapi import FastAPI
 app = FastAPI()
 
 @app.get("/v1/items/{item_id}")
 def get_item(item_id: str, expand: bool = False) -> dict[str, str]:
     return {"id": item_id}
-'''
+"""
 
 
 def _read_optional(path: str | None) -> str | None:

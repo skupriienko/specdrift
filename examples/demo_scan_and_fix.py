@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from specdrift import SpecDriftEngine, VerifiedPatchCompiler
 
-CODE = '''
+CODE = """
 from fastapi import FastAPI
 
 app = FastAPI()
@@ -16,7 +16,7 @@ def health() -> dict[str, str]:
 @app.get("/v1/users/{user_id}")
 def get_user(user_id: str, include_roles: bool = False) -> dict[str, str]:
     return {"id": user_id}
-'''
+"""
 
 STALE_OPENAPI = {
     "openapi": "3.1.0",
