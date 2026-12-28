@@ -21,7 +21,7 @@ FORBIDDEN_INTERNAL_TOKENS = (
     "Swarm Run",
     "Trojan-Horse",
     "Founder Stack",
-    "BWI",
+    "B" + "WI",
     "Ideality",
     "Code Nodes",
 )
